@@ -17,7 +17,7 @@ C_LABEL  equ 44
 C_VALUE  equ 45
 PALCOUNT equ 14
 
-; text position aur style set karo (pixel x, y, color, scale)
+; text position style (pixel x, y, color, scale)
 SETPOS macro vx, vy, vc, vs
     mov txtx, vx
     mov txty, vy
@@ -25,12 +25,12 @@ SETPOS macro vx, vy, vc, vs
     mov txtscale, vs
 endm
 
-; rectangle fill karo (x, y, width, height, color)
+; rectangle fill (x, y, width, height, color)
 FILL macro fx, fy, fw, fh, fc
-    mov bx, fx
-    mov dx, fy
-    mov cx, fw
-    mov si, fh
-    mov al, fc
+    mov  bx, fx
+    mov  dx, fy
+    mov  cx, fw
+    mov  si, fh
+    mov  al, fc
     call fill_rect
 endm
