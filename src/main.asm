@@ -12,34 +12,34 @@ include consts.inc
         mov  ds, ax
         cld  
 
-        mov  ah, 0               ; timer se random seed
+        mov  ah, 0               
         int  1Ah
         mov  seed, dx
 
-        mov  ax, 1130h           ; BIOS 8x8 font ka address lo
+        mov  ax, 1130h           
         mov  bh, 3
         int  10h
         mov  fontseg, es
         mov  fontoff, bp
 
-        mov  ax, 13h             ; VGA 320x200, 256 colors
+        mov  ax, 13h             
         int  10h
         call set_palette
 
 main_menu:
-        call show_menu          ; AL=1 start, AL=0 exit
+        call show_menu          
         cmp  al, 0
         je   quit_prog
-        call play               ; AL=1 mar gaya, AL=0 ESC dabaya
+        call play               
         cmp  al, 0
         je   main_menu
-        call game_over          ; AL=1 menu, AL=0 exit
+        call game_over          
         cmp  al, 0
         je   quit_prog
         jmp  main_menu
 
 quit_prog:
-        mov  ax, 3               ; wapas text mode
+        mov  ax, 3               
         int  10h
         mov  ax, 4C00h
         int  21h
