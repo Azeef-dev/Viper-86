@@ -1,4 +1,4 @@
-; ---------- game state ----------
+;  game state 
 snx      db MAXLEN dup(0)
 sny      db MAXLEN dup(0)
 slen     dw 3
@@ -21,7 +21,7 @@ seed     dw 1234h
 dxt      db 0, 1, 0, -1
 dyt      db -1, 0, 1, 0
 
-; ---------- text engine ----------
+;  text engine 
 txtx     dw 0
 txty     dw 0
 txtcol   db 15
@@ -31,7 +31,7 @@ fontseg  dw 0
 fontoff  dw 0
 glyph    db 8 dup(0)
 
-; ---------- palette: index, R, G, B (0-63) ----------
+;  palette: index, R, G, B (0-63) 
 paltab  db 32,  4,  5, 12      ; BG
         db 33,  7, 10, 20      ; TILE1
         db 34,  9, 13, 25      ; TILE2
@@ -47,7 +47,7 @@ paltab  db 32,  4,  5, 12      ; BG
         db 44, 36, 42, 58      ; LABEL
         db 45, 63, 56, 16      ; VALUE
 
-; ---------- strings ----------
+;  strings 
 sTitle   db 'SNAKE$'
 sScore   db 'SCORE$'
 sBest    db 'BEST$'
