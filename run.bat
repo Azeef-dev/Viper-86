@@ -8,7 +8,7 @@ cd src
 ..\tools\jwasm.exe -mz -nologo -Fo..\build\snake.exe main.asm
 if errorlevel 1 (
     echo.
-    echo ===== BUILD FAILED, upar errors dekho =====
+    echo = BUILD FAILED =
     pause
     exit /b 1
 )
